@@ -1484,41 +1484,6 @@ tr.innerHTML = `
   });
 }
 
-function formatDate(dateStr) {
-  if (!dateStr) return '';
-  const dt = new Date(dateStr + 'T00:00:00');
-  return dt.toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit' });
-}
-
-function showLoading(show) {
-  document.getElementById('loading').style.display = show ? 'flex' : 'none';
-}
-
-function setStatus(status) {
-  const dot = document.getElementById('status-dot');
-  dot.className = status === 'connected' ? 'connected' : (status === 'error' ? 'error' : '');
-}
-
-function toast(msg, type = 'info') {
-  const container = document.getElementById('toast-container');
-  const toastEl = document.createElement('div');
-  toastEl.className = `toast ${type}`;
-  toastEl.textContent = msg;
-  toastEl.style.cursor = 'pointer';
-  toastEl.title = 'Cliquer pour fermer';
-
-  // Durée : les erreurs restent affichées bien plus longtemps
-  const duration = (type === 'error') ? null : (type === 'warning' ? 6000 : 3000);
-
-  toastEl.addEventListener('click', () => toastEl.remove());
-  container.appendChild(toastEl);
-
-  if (duration !== null) {
-    setTimeout(() => toastEl.remove(), duration);
-  }
-  // type === 'error' → pas de setTimeout, reste affiché jusqu'au clic
-}
-
 function populateAbsModal() {
   const select = document.getElementById('abs-medecin');
   select.innerHTML = '<option value="">-- Sélectionner --</option>';
@@ -3253,35 +3218,6 @@ rotationsWindow.postMessage({
 // ══════════════════════════════════════════════════════════════════
 
 
-
-// --- FONCTIONS UTILITAIRES ---
-
-function addDropdownItem(container, html, value, onClick) {
-  const item = document.createElement('div');
-  item.className = 'dd-item';
-  item.innerHTML = html;
-  item.onclick = (e) => { e.stopPropagation(); onClick(); };
-  container.appendChild(item);
-  return item;
-}
-
-function showDropdown(dropdown, rect) {
-  dropdown.style.top = (rect.bottom + window.scrollY) + 'px';
-  dropdown.style.left = (rect.left + window.scrollX) + 'px';
-  dropdown.style.display = 'block';
-
-  const closeHandler = (e) => {
-    // Si on clique en dehors du dropdown ET que ce n'est pas le TD lui-même
-    if (!dropdown.contains(e.target)) {
-      closeDropdown();
-      document.removeEventListener('mousedown', closeHandler);
-    }
-  };
-  
-  // Petit délai pour éviter que le clic d'ouverture ne ferme direct
-  setTimeout(() => document.addEventListener('mousedown', closeHandler), 100);
-}
-
 function confirmPlanningSelection(row, colKey, value, td) {
 
   if (!pendingEdits[row.id]) pendingEdits[row.id] = {};
@@ -3507,9 +3443,7 @@ function buildStats() {
   });
 }
 
-function closeDropdown() {
-  document.getElementById('edit-dropdown').style.display = 'none';
-}
+
 
 
 // Restaure la session si l'utilisateur est déjà connecté
