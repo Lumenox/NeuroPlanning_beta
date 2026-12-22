@@ -79,8 +79,7 @@ function closeDropdown() {
 
 
 // ══════════════════════════════════════════════════════════════════
-// HELPERS AJOUTÉS PLUS TARD (inutilisés tant que tu n'as pas fait
-// les étapes correspondantes — tu peux les laisser ici sans risque)
+// HELPERS AJOUTÉS PLUS TARD 
 // ══════════════════════════════════════════════════════════════════
 
 // Étape 4.8 : évite d'injecter du HTML brut venant de la base
