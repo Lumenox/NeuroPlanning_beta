@@ -3446,21 +3446,6 @@ function buildStats() {
 
 
 
-// Restaure la session si l'utilisateur est déjà connecté
-// et gère le lien d'invitation reçu par email
-window.addEventListener('load', async () => {
-  const hash = window.location.hash;
-
-  // L'utilisateur arrive depuis un lien d'invitation
-  if (hash.includes('type=invite') || hash.includes('type=recovery')) {
-    const { data: { session } } = await _supabase.auth.getSession();
-    if (session) { showPasswordSetup(session); return; }
-  }
-
-  // Session déjà active (page rechargée)
-  const { data: { session } } = await _supabase.auth.getSession();
-  if (session) await applySession(session);
-});
 
 
 
