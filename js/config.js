@@ -7,11 +7,7 @@ const ICS_BASE_URL = SUPABASE_URL + '/storage/v1/object/public/ics/';
 const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   db: { schema: 'neuroplanning' }
 });
-_supabase.auth.onAuthStateChange((event, session) => {
-  if (event === 'PASSWORD_RECOVERY') {
-    showChangePassword();
-  }
-});
+
 
 const ABS_TYPES = ['CA', 'CF', 'Ens', 'Rech', 'Autre'];
 
