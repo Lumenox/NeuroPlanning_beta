@@ -49,15 +49,19 @@ function switchTab(tab) {
   currentTab = tab;
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.querySelector(`.tab-${tab}`).classList.add('active');
-  document.getElementById('table-wrap').style.display = tab === 'planning' ? 'block' : 'none';
-  document.getElementById('abs-wrap').style.display   = tab === 'absences' ? 'block' : 'none';
-  document.getElementById('sandbox-wrap').style.display = tab === 'sandbox' ? 'flex' : 'none';
+  document.getElementById('table-wrap').style.display       = tab === 'planning'    ? 'block' : 'none';
+  document.getElementById('abs-wrap').style.display         = tab === 'absences'    ? 'block' : 'none';
+  document.getElementById('semainier-wrap').style.display   = tab === 'semainier'   ? 'block' : 'none';
+  document.getElementById('secretariat-wrap').style.display = tab === 'secretariat' ? 'block' : 'none';
+  document.getElementById('sandbox-wrap').style.display     = tab === 'sandbox'     ? 'flex'  : 'none';
   document.getElementById('toolbar-planning-extras').style.display = (tab === 'planning' || tab === 'semainier') ? 'flex' : 'none';
   document.getElementById('toolbar-absences-extras').style.display = tab === 'absences' ? 'flex' : 'none';
-  document.getElementById('abs-legend').style.display    = tab === 'absences' ? 'flex' : 'none';
+  document.getElementById('abs-legend').style.display      = tab === 'absences' ? 'flex' : 'none';
   document.getElementById('btn-add-absence').style.display = (tab === 'absences' && currentUser?.role === 'admin') ? 'flex' : 'none';
-  
+
   if (tab === 'sandbox') checkSandboxState();
+  if (tab === 'semainier' && document.getElementById('select-semainier-doc-1').options.length === 0) populateSemainierDocs();
+  if (tab === 'secretariat' && document.getElementById('select-secr-doc').options.length === 0) populateSecretariatDoc();
   onFilterChange();
 }
 
