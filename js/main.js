@@ -19,8 +19,8 @@ async function init() {
        });
   document.getElementById('chk-show-internes').checked = showInternes;
   populateSemainierDocs();
-  ();
-  ('sandbox-table-head');
+  buildTableHeader();
+  buildTableHeader('sandbox-table-head');
   buildColToggles();
   buildAbsTypeToggles();
   populateAbsModal();
