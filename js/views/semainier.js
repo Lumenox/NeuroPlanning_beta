@@ -24,21 +24,6 @@ function populateSemainierDocs() {
           
 }
 
-// 2. Mise à jour de switchTab pour gérer les onglets semainier + secrétariat
-const originalSwitchTab = switchTab;
-switchTab = function(tab) {
-  originalSwitchTab(tab);
-  document.getElementById('semainier-wrap').style.display     = (tab === 'semainier')    ? 'block' : 'none';
-  document.getElementById('secretariat-wrap').style.display   = (tab === 'secretariat')  ? 'block' : 'none';
-  if (tab === 'semainier') {
-    if (document.getElementById('select-semainier-doc-1').options.length === 0) populateSemainierDocs();
-    renderSemainier();
-  }
-  if (tab === 'secretariat') {
-    if (document.getElementById('select-secr-doc').options.length === 0) populateSecretariatDoc();
-    renderSecretariat();
-  }
-};
 
 // 3. Fonction de rendu du Semainier
 function renderSemainier() {
