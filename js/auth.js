@@ -246,13 +246,11 @@ document.getElementById('auth-pass').addEventListener('keydown', e => { if (e.ke
 window.addEventListener('load', async () => {
   const hash = window.location.hash;
 
-  // L'utilisateur arrive depuis un lien d'invitation
   if (hash.includes('type=invite') || hash.includes('type=recovery')) {
     const { data: { session } } = await _supabase.auth.getSession();
     if (session) { showPasswordSetup(session); return; }
   }
 
-  // Session déjà active (page rechargée)
   const { data: { session } } = await _supabase.auth.getSession();
   if (session) await applySession(session);
 });
