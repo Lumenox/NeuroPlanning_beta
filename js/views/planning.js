@@ -293,9 +293,7 @@ if (currentUser?.role === 'admin' && isEditMode && conflicting.length) {
   td.style.cursor = 'pointer';
   td.title = isAccepted ? 'Conflit accepté — cliquer pour rouvrir' : 'Conflit — cliquer pour accepter';
   td.addEventListener('click', () => toggleConflict(row.id));
-  td.addEventListener('click', (e) => {
-    if (isEditMode && isBrushMode && canEditCol(col.key)) applyBrushValue(row, col.key, td);
-  });
+
 } else if (isSoleConflict) {
   // Viewer-médecin seul concerné : peut auto-valider
   td.style.cursor = 'pointer';
