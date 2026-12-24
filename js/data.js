@@ -19,15 +19,7 @@ async function loadData() {
   }
 	
   const planMap = {};
-  rows.forEach(row => { row.ReposGarde = ''; planMap[`${row.date}_${row.heure}`] = row; });
-  rows.forEach(row => {
-    if (!row.Garde?.trim()) return;
-    const [y, m, d] = row.date.split('-').map(Number);
-    const dt = new Date(y, m - 1, d); dt.setDate(dt.getDate() + 1);
-    const s = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
-    const next = planMap[`${s}_${row.heure}`];
-    if (next) next.ReposGarde = row.Garde;
-  });
+  computeReposGarde(rows);
   acceptedConflicts = {};
   rows.forEach(row => { acceptedConflicts[row.id] = row.conflict_accepted === true; });
 
@@ -127,12 +119,26 @@ function subscribeRealtimeAbsences() {
       } else if (payload.eventType === 'DELETE') {
         absencesData = absencesData.filter(r => r.id !== payload.old.id);
       }
+	  computeReposGarde(allData);
       applyAbsFilters();
       applyFilters();
       updateBellBadge();
       toast('Absences mises à jour', 'purple');
     })
     .subscribe();
+}
+
+function computeReposGarde(rows) {
+  const planMap = {};
+  rows.forEach(row => { row.ReposGarde = ''; planMap[`${row.date}_${row.heure}`] = row; });
+  rows.forEach(row => {
+    if (!row.Garde?.trim()) return;
+    const [y, m, d] = row.date.split('-').map(Number);
+    const dt = new Date(y, m - 1, d); dt.setDate(dt.getDate() + 1);
+    const s = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+    const next = planMap[`${s}_${row.heure}`];
+    if (next) next.ReposGarde = row.Garde;
+  });
 }
 
 async function refreshAll() {
