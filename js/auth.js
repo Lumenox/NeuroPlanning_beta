@@ -121,16 +121,16 @@ function showForgotPassword() {
   document.getElementById('auth-overlay').innerHTML = `
     <div class="auth-box">
       <h2>🔑 Réinitialiser le mot de passe</h2>
-      <p style="font-size:13px;color:var(--text-muted)">
+      <p style="font-size:13px;color:var(--gray)">
         Entrez votre identifiant hôpital. Vous recevrez un email pour choisir un nouveau mot de passe.
       </p>
       <input type="text" id="reset-hospital-id" placeholder="Identifiant hôpital (APH)" />
       <div id="reset-error"   style="color:var(--red);font-size:11px;display:none;"></div>
-      <div id="reset-success" style="color:var(--green);font-size:12px;display:none;"></div>
+      <div id="reset-success" style="color:var(--teal);font-size:12px;display:none;"></div>
       <button class="btn-primary" onclick="sendResetEmail()">Envoyer le lien</button>
       <p style="text-align:center;margin-top:8px;font-size:12px;">
         <a href="#" onclick="location.reload()" 
-           style="color:var(--accent);text-decoration:none;">← Retour</a>
+           style="color:var(--teal);text-decoration:none;">← Retour</a>
       </p>
     </div>`;
 }
