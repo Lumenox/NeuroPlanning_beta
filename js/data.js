@@ -100,6 +100,7 @@ function subscribeRealtime() {
       } else if (payload.eventType === 'DELETE') {
         allData = allData.filter(r => r.id !== payload.old.id);
       }
+	  computeReposGarde(allData);
       applyFilters();
       updateBellBadge();
       toast('Planning mis à jour');
@@ -119,7 +120,7 @@ function subscribeRealtimeAbsences() {
       } else if (payload.eventType === 'DELETE') {
         absencesData = absencesData.filter(r => r.id !== payload.old.id);
       }
-	  computeReposGarde(allData);
+	  
       applyAbsFilters();
       applyFilters();
       updateBellBadge();
