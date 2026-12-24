@@ -29,7 +29,7 @@ let currentSandboxMeta = null;
 let sandboxData = [];
 let sandboxBaseline = [];
 let pendingEditsSandbox = {};
-let isSandboxEditMode   = false;
+
 let sandboxConflicts = {}; // { sandboxRowId: { colKey: { realValue, baselineValue } } }
 let isSandboxBrushMode = false;
 let pendingPushDiff = []; // [{ sandboxRow, realRow, colKey, sandboxVal, realVal, hasConflict, conflictInfo }]
