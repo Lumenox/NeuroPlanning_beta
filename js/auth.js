@@ -63,11 +63,6 @@ const { data: profile, error } = await _supabase
   }
 
 
-if (profile.preferences) {
-  window._userPrefs = profile.preferences;
-} else {
-  window._userPrefs = {};
-};
 
  window.userPermissions = profile.permissions;
   document.getElementById('auth-overlay').style.display = 'none';
