@@ -94,7 +94,15 @@ function subscribeRealtime() {
     .on('postgres_changes', { event: '*', schema: 'neuroplanning', table: 'planning' }, payload => {
       if (payload.eventType === 'UPDATE') {
         const idx = allData.findIndex(r => r.id === payload.new.id);
-        if (idx >= 0) allData[idx] = payload.new; else allData.push(payload.new); absencesData.sort((a, b) => a.date.localeCompare(b.date) || a.heure.localeCompare(b.heure));
+        if (payload.eventType === 'UPDATE') {
+		  const idx = allData.findIndex(r => r.id === payload.new.id);
+		  if (idx >= 0) {
+		    allData[idx] = payload.new;
+		  } else {
+		    allData.push(payload.new);
+		    allData.sort((a, b) => a.date.localeCompare(b.date) || a.heure.localeCompare(b.heure));
+		  }
+		}
       } else if (payload.eventType === 'INSERT') {
         allData.push(payload.new);
         allData.sort((a, b) => a.date.localeCompare(b.date) || a.heure.localeCompare(b.heure));
