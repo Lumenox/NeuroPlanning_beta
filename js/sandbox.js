@@ -163,25 +163,6 @@ function getBaselineRow(sandboxRow) {
   return sandboxBaseline.find(b => b.source_id === sandboxRow.source_id);
 }
 
-function toggleSandboxEditMode() {
-  isSandboxEditMode = !isSandboxEditMode;
-  const btn  = document.getElementById('btn-sandbox-edit');
-  const save = document.getElementById('btn-sandbox-save');
-
-  if (isSandboxEditMode) {
-    btn.textContent = "✕ Annuler";
-    btn.classList.replace('btn-ghost', 'btn-danger');
-    save.style.display = 'inline';
-  } else {
-    btn.textContent = "✏️ Modifier";
-    btn.classList.replace('btn-danger', 'btn-ghost');
-    save.style.display = 'none';
-    pendingEditsSandbox = {};
-    toast('Modifications sandbox annulées', 'info');
-    loadSandboxData();
-  }
-  renderSandboxTable();
-}
 
 
 function renderSandboxTable() {
