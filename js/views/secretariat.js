@@ -85,6 +85,7 @@ function renderSecretariat() {
   document.getElementById('secr-header-doc').textContent = doctor || 'Médecin';
 
   tbody.innerHTML = '';
+  document.getElementById('secr-sim-thumb').style.transform = simOn ? 'translateX(16px)' : '';
   if (!doctor) { infoEl.textContent = ''; return; }
 
   const riskWindow = simOn ? computeRiskWindow(doctor) : null;
