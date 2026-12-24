@@ -92,8 +92,7 @@ function buildAbsenceIndex() {
 function subscribeRealtime() {
   realtimeSub = _supabase.channel('planning-live')
     .on('postgres_changes', { event: '*', schema: 'neuroplanning', table: 'planning' }, payload => {
-      if (payload.eventType === 'UPDATE') {
-        const idx = allData.findIndex(r => r.id === payload.new.id);
+
         if (payload.eventType === 'UPDATE') {
 		  const idx = allData.findIndex(r => r.id === payload.new.id);
 		  if (idx >= 0) {
@@ -103,7 +102,7 @@ function subscribeRealtime() {
 		    allData.sort((a, b) => a.date.localeCompare(b.date) || a.heure.localeCompare(b.heure));
 		  }
 		}
-      } else if (payload.eventType === 'INSERT') {
+       else if (payload.eventType === 'INSERT') {
         allData.push(payload.new);
         allData.sort((a, b) => a.date.localeCompare(b.date) || a.heure.localeCompare(b.heure));
       } else if (payload.eventType === 'DELETE') {
